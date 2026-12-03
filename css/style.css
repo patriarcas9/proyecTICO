@@ -1,59 +1,66 @@
+
+/* FONDO DE LA PÁGINA */
+
 body {
     background-color: #E9DDC9;
 }
+
 /* ESTANTERÍA */
 
 .estanteria {
     display: flex;
+    flex-wrap: wrap;
     gap: 15px;
     align-items: flex-end;
     padding: 20px;
-    perspective: 800px;
-}
-/* CAJAS VHS */
+    /* Deja espacio para abrir la última portada hacia la derecha. */
+    padding-right: 140px;
 
-.vhs {
-    width: 100px;
-    height: 150px;
-    background-color: #5b3028;
-    color: white;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    text-align: center;
-    padding: 5px;
-    box-sizing: border-box;
-}
-.vhs {
-    border: 3px solid #2e1915;
-    border-radius: 3px;
-    box-shadow: 4px 4px 8px rgba(0, 0, 0, 0.3);
-}
-.vhs {
-    transition: transform 0.3s ease, box-shadow 0.3s ease;
-}
-.vhs:hover {
-    transform: translateY(-10px);
-    box-shadow: 6px 8px 12px rgba(0, 0, 0, 0.4);
-}
-/* PREPARAR LAS DOS CARAS DE LAS VHS */
+    border-bottom: 12px solid #6b3e2a;
+    box-shadow: 0 8px 10px rgba(0, 0, 0, 0.25);
+    margin-bottom: 20px;
 
+    background: linear-gradient(
+        to bottom,
+        #9b6948 0%,
+        #70452f 70%,
+        #4a2c20 100%
+    );
+}
+
+/* ESTRUCTURA DE LAS CAJAS VHS */
+
+/* La cinta ocupa una franja fija que detecta el ratón. */
 .vhs {
+    --ancho-lomo: 35px;
     position: relative;
-    width: 35px;
+    flex: 0 0 var(--ancho-lomo);
     height: 150px;
-    padding: 0;
-    background: none;
-    border: none;
-    box-shadow: none;
-    transform-style: preserve-3d;
+    perspective: 800px;
+    z-index: 0;
+    transition: translate 250ms ease, z-index 0s 380ms;
 }
+
+/* El eje vertical pasa por la arista común al lomo y la portada. */
+.vhs-giro {
+    --angulo-portada: 180deg;
+    position: absolute;
+    inset: 0;
+    transform-style: preserve-3d;
+    transform-origin: right center;
+    /* La portada de frente (90°) corresponde a rotateY(0deg). */
+    transform: rotateY(calc(var(--angulo-portada) - 90deg));
+    translate: 0 0 0;
+    /* Al recoger la caja, primero gira y después vuelve al fondo. */
+    transition: transform 380ms ease-in-out, translate 180ms ease-out 380ms;
+    pointer-events: none;
+}
+/* ASPECTO COMÚN DE LAS DOS CARAS */
+
 .vhs-canto,
 .vhs-portada {
     position: absolute;
     top: 0;
-    left: 0;
-    width: 100px;
     height: 150px;
     display: flex;
     justify-content: center;
@@ -65,30 +72,97 @@ body {
     backface-visibility: hidden;
 }
 
+/* CANTO DE LA CINTA */
+
 .vhs-canto {
+    right: calc(var(--ancho-lomo) / -2);
+    width: var(--ancho-lomo);
     background-color: #5b3028;
+    /* Uno de los bordes queda en el plano de la portada (Z = 0). */
+    transform: translateZ(calc(var(--ancho-lomo) / -2)) rotateY(-90deg);
 }
+
+/* PORTADA DE LA CINTA */
 
 .vhs-portada {
+    left: 100%;
+    width: 100px;
     background-color: #a66b45;
-    transform: rotateY(180deg);
 }
-/* GIRO DE LAS VHS */
 
-.vhs {
-    transition: transform 0.6s ease;
-}
+/* MOVIMIENTO AL PASAR EL RATÓN */
 
 .vhs:hover {
-    transform: translateY(-8px) rotateY(180deg);
-}
-/* DIFERENCIAR CANTO Y PORTADA */
-.vhs-canto {
-    width: 35px;
-    left: 0;
+    z-index: 1;
+    transition-delay: 0s;
 }
 
-.vhs-portada {
-    width: 100px;
-    left: -32px;
+.vhs:hover .vhs-giro {
+    --angulo-portada: 90deg;
+    /* Saca la caja de la fila antes de que empiece a girar. */
+	translate: -20px 0 110px;
+	transition-delay: 180ms, 0s;
+}
+
+/* SEPARACIÓN DE LAS CAJAS VECINAS */
+
+.vhs:hover + .vhs {
+	translate: 110px 0;
+}
+
+.estanteria:has(.vhs:hover) .vhs:hover ~ .vhs {
+	translate: 110px 0;
+}
+
+/* TEXTO DEL CANTO */
+
+.vhs-canto p {
+    writing-mode: vertical-rl;
+    transform: rotate(180deg);
+    font-size: 12px;
+    font-weight: bold;
+    letter-spacing: 1px;
+    text-align: center;
+    margin: 0;
+}
+
+/* TEXTO DE LA PORTADA */
+
+.vhs-portada p {
+    font-size: 14px;
+    font-weight: bold;
+    text-align: center;
+    margin: 5px;
+}
+
+/* IMAGEN DE LA CARÁTULA */
+
+.vhs-portada img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+/* AJUSTE DE LA CARÁTULA DE E.T. */
+
+.vhs:nth-child(1) .vhs-portada img {
+    object-fit: fill;
+}
+/* AJUSTE DE LA CARÁTULA DE HOME ALONE */
+
+.vhs:nth-child(2) .vhs-portada img {
+    object-position: center top;
+}
+
+/* AJUSTE DE LA CARÁTULA DE GREASE */
+
+.vhs:nth-child(3) .vhs-portada img {
+    object-fit: fill;
+}
+
+/* AJUSTE DE LA CARÁTULA DE REGRESO AL FUTURO */
+
+.vhs:nth-child(4) .vhs-portada img {
+    object-position: center center;
 }
