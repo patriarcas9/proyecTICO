@@ -166,3 +166,49 @@ body {
 .vhs:nth-child(4) .vhs-portada img {
     object-position: center center;
 }
+
+/* PARA MEJORAR LA ESTÉTICA DE LA WEB */
+
+/* CABECERA */
+
+header {
+    background-color: #5b3028;
+    color: #E9DDC9;
+    padding: 22px 25px;
+    margin-bottom: 25px;
+}
+
+/* TÍTULO CARA B */
+
+header h1 {
+    font-size: 38px;
+    letter-spacing: 4px;
+    margin: 0;
+}
+
+/* SUBTÍTULO */
+
+header p {
+    font-size: 12px;
+    letter-spacing: 3px;
+    margin: 5px 0 20px;
+}
+
+/* MENÚ DE NAVEGACIÓN */
+
+nav {
+    display: flex;
+    gap: 25px;
+}
+
+nav a {
+    color: #E9DDC9;
+    text-decoration: none;
+    font-size: 12px;
+    font-weight: bold;
+    letter-spacing: 1px;
+}
+
+nav a:hover {
+    color: #d6a36b;
+}
