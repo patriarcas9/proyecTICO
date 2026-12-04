@@ -181,7 +181,7 @@ body {
 /* AJUSTE DE LA CARÁTULA DE REGRESO AL FUTURO */
 
 .vhs:nth-child(4) .vhs-portada img {
-    object-position: center center;
+    object-position: center top;
 }
 
 /* PARA MEJORAR LA ESTÉTICA DE LA WEB */
