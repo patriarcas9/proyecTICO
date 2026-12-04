@@ -104,6 +104,20 @@ body {
     width: 106px;
     background-color: #a66b45;
 }
+
+/* ANCHOS PROPORCIONALES DE LAS PORTADAS */
+
+.vhs:nth-child(2) .vhs-portada {
+    width: 85px;
+}
+
+.vhs:nth-child(3) .vhs-portada {
+    width: 84px;
+}
+
+.vhs:nth-child(4) .vhs-portada {
+    width: 90px;
+}
 /* IMÁGENES DE LAS PORTADAS */
 
 .vhs-portada img {
