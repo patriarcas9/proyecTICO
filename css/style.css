@@ -161,7 +161,9 @@ body {
 /* AJUSTE DE LA CARÁTULA DE E.T. */
 
 .vhs:nth-child(1) .vhs-portada img {
-    object-fit: cover;
+    width: 110%;
+    height: 100%;
+    object-fit: fill;
 }
 /* AJUSTE DE LA CARÁTULA DE HOME ALONE */
 
