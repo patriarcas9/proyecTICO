@@ -152,15 +152,6 @@ body {
     margin: 5px;
 }
 
-/* IMAGEN DE LA CARÁTULA */
-
-.vhs-portada img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    display: block;
-}
-
 /* AJUSTE DE LA CARÁTULA DE E.T. */
 
 .vhs:nth-child(1) .vhs-portada img {
@@ -181,7 +172,7 @@ body {
 /* AJUSTE DE LA CARÁTULA DE REGRESO AL FUTURO */
 
 .vhs:nth-child(4) .vhs-portada img {
-    object-position: center top;
+    object-position: center center;
 }
 
 /* PARA MEJORAR LA ESTÉTICA DE LA WEB */
