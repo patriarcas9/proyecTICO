@@ -212,6 +212,12 @@ nav {
     border-bottom: 1px solid rgba(233, 221, 201, 0.45);
 }
 
+/* AJUSTE DEL CANTO DE REGRESO AL FUTURO */
+
+.vhs:nth-child(4) .vhs-canto img {
+    object-fit: fill;
+}
+
 nav a {
     color: #E9DDC9;
     text-decoration: none;
