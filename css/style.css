@@ -91,6 +91,12 @@ body {
     display: block;
 }
 
+/* AJUSTE DEL CANTO DE REGRESO AL FUTURO */
+
+.vhs:nth-child(4) .vhs-canto img {
+    object-fit: fill;
+}
+
 /* PORTADA DE LA CINTA */
 
 .vhs-portada {
@@ -210,12 +216,6 @@ nav {
     gap: 30px;
     padding-bottom: 12px;
     border-bottom: 1px solid rgba(233, 221, 201, 0.45);
-}
-
-/* AJUSTE DEL CANTO DE REGRESO AL FUTURO */
-
-.vhs:nth-child(4) .vhs-canto img {
-    object-fit: fill;
 }
 
 nav a {
