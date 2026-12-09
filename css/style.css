@@ -107,7 +107,7 @@ body {
 
 .vhs:nth-child(4) .vhs-canto img {
     object-fit: cover;
-    object-position: center top;
+    object-position: center 35%;
 }
 
 /* PORTADA DE LA CINTA */
