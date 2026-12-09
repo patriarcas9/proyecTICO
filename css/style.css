@@ -106,7 +106,8 @@ body {
 /* AJUSTE DEL CANTO DE REGRESO AL FUTURO */
 
 .vhs:nth-child(4) .vhs-canto img {
-    object-fit: contain;
+    object-fit: cover;
+    object-position: center top;
 }
 
 /* PORTADA DE LA CINTA */
