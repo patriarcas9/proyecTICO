@@ -97,6 +97,12 @@ body {
     object-fit: fill;
 }
 
+/* AJUSTE DEL CANTO DE GREASE */
+
+.vhs:nth-child(3) .vhs-canto img {
+    object-fit: fill;
+}
+
 /* AJUSTE DEL CANTO DE REGRESO AL FUTURO */
 
 .vhs:nth-child(4) .vhs-canto img {
