@@ -118,14 +118,6 @@ body {
 .vhs:nth-child(4) .vhs-portada {
     width: 90px;
 }
-/* IMÁGENES DE LAS PORTADAS */
-
-.vhs-portada img {
-    width: 100%;
-    height: 100%;
-    object-fit: fill;
-    display: block;
-}
 
 /* MOVIMIENTO AL PASAR EL RATÓN */
 
