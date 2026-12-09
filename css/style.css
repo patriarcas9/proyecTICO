@@ -94,7 +94,7 @@ body {
 /* AJUSTE DEL CANTO DE SOLO EN CASA */
 
 .vhs:nth-child(2) .vhs-canto img {
-    object-fit: contain;
+    object-fit: fill;
 }
 
 /* AJUSTE DEL CANTO DE REGRESO AL FUTURO */
