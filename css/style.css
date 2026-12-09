@@ -94,7 +94,7 @@ body {
 /* AJUSTE DEL CANTO DE REGRESO AL FUTURO */
 
 .vhs:nth-child(4) .vhs-canto img {
-    object-fit: fill;
+    object-fit:cover;
 }
 
 /* PORTADA DE LA CINTA */
