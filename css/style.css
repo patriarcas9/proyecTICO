@@ -91,6 +91,12 @@ body {
     display: block;
 }
 
+/* AJUSTE DEL CANTO DE SOLO EN CASA */
+
+.vhs:nth-child(2) .vhs-canto img {
+    object-fit: contain;
+}
+
 /* AJUSTE DEL CANTO DE REGRESO AL FUTURO */
 
 .vhs:nth-child(4) .vhs-canto img {
